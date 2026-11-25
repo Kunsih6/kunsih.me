@@ -26,6 +26,13 @@
   --inv-accent: #0059a0;
 
   --gutter: clamp(24px, 4.5vw, 64px);
+  /* The content never gets wider than this: past it, the side padding grows instead. */
+  --page-max: 90rem;
+  /*
+   * Side padding of a band that spans the page (header bar, section, footer): the gutter, or more
+   * to keep the content within --page-max and centred. `100%` is the band's width where it's used.
+   */
+  --page-pad: max(var(--gutter), (100% - var(--page-max)) / 2);
   --section-y: clamp(72px, 9vw, 136px);
   --nav-h: 57px;
 

@@ -55,7 +55,7 @@ const home = localizedPath(lang)
     justify-content: space-between;
     column-gap: 24px;
     min-height: 56px;
-    padding-inline: var(--gutter);
+    padding-inline: var(--page-pad);
   }
 
   .brand {
@@ -118,7 +118,7 @@ const home = localizedPath(lang)
   @media (max-width: 920px) {
     .bar-links {
       order: 3;
-      /* Full bleed: span the gutters on both sides. */
+      /* Full bleed: span the gutters on both sides (at this width the bar's padding is the gutter). */
       flex-basis: calc(100% + 2 * var(--gutter));
       justify-content: space-between;
       margin: 0 calc(var(--gutter) * -1);

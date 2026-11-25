@@ -13,7 +13,7 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 Group components in `src/components/` by role:
 
 - `views/`: one component per page (e.g. `HomePage.astro`). Files in `src/pages/` only render a view, so every locale route reuses the same view. Each view's `<h1>` has `id="content"` and `tabindex="-1"`: it is the target of the skip link in `BaseLayout.astro`.
-- `layouts/`: pieces of the page shell used by `src/layouts/BaseLayout.astro` (`SEO`, `LanguageRedirect`, `Header`, `Footer`), and `SectionLayout`, the `<section>` every content section renders in. It sets the gutters, the vertical spacing (`spacing`: `both`, `bottom` or `none`) and an optional `divider`. Pass the section's `id`, `aria-labelledby`, data hooks and `class` to it; its own styles still apply.
+- `layouts/`: pieces of the page shell used by `src/layouts/BaseLayout.astro` (`SEO`, `LanguageRedirect`, `Header`, `Footer`), and `SectionLayout`, the `<section>` every content section renders in. It sets the side padding (`--page-pad`), the vertical spacing (`spacing`: `both`, `bottom` or `none`) and an optional `divider`. Pass the section's `id`, `aria-labelledby`, data hooks and `class` to it; its own styles still apply.
 - `layouts/header/`: the pieces of the header (`SectionNav`, `StatusBadge`, `LanguageSwitch`, `ThemeToggle`), each with its own markup, script and styles. `Header` lays out the bar and passes `class` to the pieces it places.
 - `common/`: reusable UI building blocks (`ButtonLink`, `NavControl`, `Icon`, `SectionHeader`). `NavControl` is a link or button of a navigation bar: it renders an `<a>` when given `href` and a `<button type="button">` otherwise. A current item (`aria-current`) keeps the color its parent sets, also on hover.
 - `sections/`: the content sections a view is made of (`Hero`, `Experience`, ...).
@@ -31,6 +31,7 @@ Never import from `public/` (`~/public/...` or `../public/...`): ESLint rejects 
 
 - Global styles live in `src/styles/`, one file per purpose (`tokens`, `base`, `typography`, `accessibility`, `motion`, `print`). `main.css` imports them all, and `BaseLayout.astro` imports `main.css` once.
 - Only styles shared by several components go there. A style that a single component uses lives in that component's `<style>`. Use `<style is:global>` only for elements it creates from a script or for `<html>` pseudo-elements (see the theme scan in `header/ThemeToggle.astro`).
+- The content is at most `--page-max` (90rem) wide and centred; backgrounds and divider lines still span the window. A band that spans the page (the header bar, `SectionLayout`, the footer) sets `padding-inline: var(--page-pad)` rather than wrapping its content in a max-width box.
 
 ## i18n
 
