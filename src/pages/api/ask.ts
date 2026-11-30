@@ -62,18 +62,24 @@ export const POST: APIRoute = async ({ request }) => {
     return json({ error: 'limit', reason: 'conversation' }, 429)
   }
 
+  // `ASK_LIMITS=off` in `.dev.vars` lifts the per-visitor and global limits, only under `astro dev`.
+  const limited = !import.meta.env.DEV || env.ASK_LIMITS !== 'off'
   const ip = request.headers.get('CF-Connecting-IP') ?? 'local'
   const limiter = env.ASK_LIMITER.get(env.ASK_LIMITER.idFromName('ask'))
-  const check = await limiter.check(ip)
-  if (!check.ok) {
-    return check.reason === 'global'
-      ? json({ error: 'unavailable' }, 503)
-      : json({ error: 'limit', reason: check.reason }, 429)
+  if (limited) {
+    const check = await limiter.check(ip)
+    if (!check.ok) {
+      return check.reason === 'global'
+        ? json({ error: 'unavailable' }, 503)
+        : json({ error: 'limit', reason: check.reason }, 429)
+    }
   }
 
   try {
     const blocks = await answer(lang.data.lang, history, question)
-    const { remainingToday } = await limiter.record(ip)
+    const remainingToday = limited
+      ? (await limiter.record(ip)).remainingToday
+      : ASK.questionsPerDay
     return json({
       blocks,
       remaining: {
