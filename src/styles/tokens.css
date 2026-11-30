@@ -37,6 +37,7 @@
   --nav-h: 57px;
 
   --cut-sm: 8px;
+  --cut-md: 16px;
   --cut-lg: 32px;
   --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
 

@@ -1,0 +1,79 @@
+---
+import SectionLayout from '@/components/layouts/SectionLayout.astro'
+import AskConversation from '@/components/sections/ask/AskConversation.astro'
+import { getLang, useTranslations } from '@/i18n/utils'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { ASK } from '@/server/ask/config'
+
+const t = useTranslations(getLang(Astro.currentLocale))
+---
+
+<BaseLayout title={t('ask.seo.title')} description={t('ask.seo.description')} path="ask">
+  <SectionLayout class="ask" aria-labelledby="content">
+    <div class="intro">
+      <div class="intro-head">
+        <p class="t-label t-muted">N° 005 — {t('ask.eyebrow')}</p>
+        <h1 id="content" tabindex="-1" class="t-title">
+          {t('ask.title')}
+        </h1>
+        <p class="t-body-lg t-muted">{t('ask.intro')}</p>
+      </div>
+      <dl class="facts">
+        <dt class="t-label t-muted">{t('ask.source')}</dt>
+        <dd class="t-code">{t('ask.sourceValue')}</dd>
+        <dt class="t-label t-muted">{t('ask.limit')}</dt>
+        <dd class="t-code">{t('ask.limitValue').replace('{n}', String(ASK.questionsPerConversation))}</dd>
+      </dl>
+      <p class="t-muted disclaimer">{t('ask.disclaimer')}</p>
+    </div>
+
+    <AskConversation />
+  </SectionLayout>
+</BaseLayout>
+
+<style>
+  .ask {
+    display: grid;
+    gap: 48px 64px;
+    padding-block: clamp(40px, 6vw, 72px) var(--section-y);
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    min-width: 0;
+  }
+
+  .intro-head {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+    gap: 8px 16px;
+  }
+
+  .disclaimer {
+    max-width: 48ch;
+    font-size: 0.8125rem;
+    line-height: calc(20 / 13);
+  }
+
+  @media (min-width: 1024px) {
+    .ask {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      align-items: start;
+    }
+
+    /* The intro stays in view while the conversation grows. */
+    .intro {
+      position: sticky;
+      top: calc(var(--nav-h) + 40px);
+    }
+  }
+</style>

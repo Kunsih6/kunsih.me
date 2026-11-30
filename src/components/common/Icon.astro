@@ -1,6 +1,6 @@
 ---
 interface Props {
-  name: 'arrow-right' | 'arrow-up-right' | 'chevron-down' | 'theme'
+  name: 'arrow-right' | 'arrow-up-right' | 'chevron-down' | 'theme' | 'spark' | 'plus'
   size?: number
   class?: string
 }
@@ -25,6 +25,8 @@ const { name, size = 16, class: className } = Astro.props
       <rect x="4" y="4" width="8" height="16" class="fill" />
     </>
   )}
+  {name === 'spark' && <path class="fill" d="M12 1l2.2 8.8L23 12l-8.8 2.2L12 23l-2.2-8.8L1 12l8.8-2.2z" />}
+  {name === 'plus' && <path d="M12 5v14M5 12h14" />}
 </svg>
 
 <style>

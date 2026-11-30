@@ -1,0 +1,648 @@
+---
+import ButtonLink from '@/components/common/ButtonLink.astro'
+import Icon from '@/components/common/Icon.astro'
+import { cv } from '@/data/cv'
+import { getLang, localizedPath, useTranslations } from '@/i18n/utils'
+import { ASK } from '@/server/ask/config'
+import AnswerTemplates from './AnswerTemplates.astro'
+
+const lang = getLang(Astro.currentLocale)
+const t = useTranslations(lang)
+const home = localizedPath(lang)
+const { contact } = cv[lang]
+const max = ASK.questionsPerConversation
+
+const starters = (['experience', 'stack', 'architecture', 'next'] as const).map((key) => ({
+  tag: t(`ask.starterTags.${key}`),
+  question: t(`ask.starters.${key}`),
+}))
+
+const noJsLinks = (['experience', 'stack', 'contact'] as const).map((key) => ({
+  href: `${home}#${key}`,
+  question: t(`ask.noJsLinks.${key}`),
+  label: t(`nav.${key}`),
+}))
+
+// The texts the script fills in; `{n}` and `{total}` are replaced there.
+const strings = {
+  questionCount: t('ask.questionCount'),
+  questionsLeft: t('ask.questionsLeft'),
+  started: t('ask.started'),
+  composing: t('ask.composing'),
+  failed: t('ask.failed'),
+  rateLimited: t('ask.rateLimited'),
+  limitConversation: t('ask.limitConversation'),
+  limitDaily: t('ask.limitDaily'),
+  unavailable: t('ask.unavailable'),
+}
+const pad = (n: number) => String(n).padStart(2, '0')
+---
+
+<section
+  class="conversation"
+  aria-labelledby="thread-title"
+  data-ask
+  data-lang={lang}
+  data-max={max}
+  data-question-max={ASK.questionMaxLength}
+  data-strings={JSON.stringify(strings)}
+>
+  <div class="head">
+    <h2 id="thread-title" class="t-label t-muted">
+      {t('ask.conversation')}
+    </h2>
+    <p class="t-code js-only" data-count>
+      {strings.questionCount.replace('{n}', pad(1)).replace('{total}', String(max))}
+    </p>
+  </div>
+
+  <div class="starters js-only" data-starters>
+    <p class="t-label t-muted">{t('ask.startersTitle')}</p>
+    <ul role="list" class="starter-list">
+      {starters.map((starter, i) => (
+        <li>
+          <button type="button" class="starter" data-question={starter.question}>
+            <span class="corner corner--tl" aria-hidden="true"></span>
+            <span class="corner corner--tr" aria-hidden="true"></span>
+            <span class="corner corner--bl" aria-hidden="true"></span>
+            <span class="corner corner--br" aria-hidden="true"></span>
+            <span class="t-code t-muted">
+              N° {pad(i + 1)} — {starter.tag}
+            </span>
+            <span class="starter-question">{starter.question}</span>
+            <span class="t-label starter-cta" aria-hidden="true">
+              {t('nav.ask')} <Icon name="arrow-right" />
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <ol role="list" class="thread" data-thread></ol>
+
+  <div class="state composing" data-state="composing" hidden>
+    <p class="t-label t-muted composing-label">
+      {t('ask.composing')}
+      <span class="cursor" aria-hidden="true"></span>
+    </p>
+    <div class="scan" aria-hidden="true">
+      <span></span>
+    </div>
+  </div>
+
+  <div class="state failed" data-state="failed" hidden>
+    <div class="failed-text">
+      <p>{t('ask.failed')}</p>
+      <p class="t-code t-muted">{t('ask.notCounted')}</p>
+    </div>
+    <button type="button" class="t-label outline" data-retry>
+      {t('ask.retry')}
+    </button>
+  </div>
+
+  <p class="state notice" data-state="rate" hidden>
+    {t('ask.rateLimited')}
+  </p>
+
+  <div class="state limit" data-state="limit" hidden>
+    <p class="t-body-lg" data-limit-text>
+      {t('ask.limitConversation')}
+    </p>
+    <div class="limit-contact">
+      <p class="t-label limit-eyebrow">{contact.eyebrow}</p>
+      <div class="limit-actions">
+        <ButtonLink href={`mailto:${contact.email}`} inverse>
+          {contact.emailCta}
+        </ButtonLink>
+      </div>
+    </div>
+    <button type="button" class="t-label outline" data-new data-limit-new>
+      <Icon name="plus" />
+      {t('ask.newConversation')}
+    </button>
+  </div>
+
+  <div class="state unavailable" data-state="unavailable" hidden>
+    <p class="t-label offline">
+      <span class="dot" aria-hidden="true"></span>
+      {t('ask.offline')}
+    </p>
+    <div class="unavailable-text">
+      <p class="unavailable-title">{t('ask.unavailable')}</p>
+      <p class="t-body-lg t-muted">{t('ask.unavailableText')}</p>
+    </div>
+    <div class="unavailable-actions">
+      <ButtonLink href={`mailto:${contact.email}`}>{contact.emailCta}</ButtonLink>
+      <a class="t-label outline" href={`${home}#experience`}>
+        {t('ask.seeExperience')}
+      </a>
+    </div>
+  </div>
+
+  <div class="no-js">
+    <p class="t-body-lg">{t('ask.noJs')}</p>
+    <ul role="list" class="no-js-links">
+      {noJsLinks.map((link) => (
+        <li>
+          <a href={link.href}>
+            <span>{link.question}</span>
+            <span class="t-label t-muted no-js-section">
+              {link.label} <Icon name="arrow-right" />
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <form class="composer js-only" data-composer>
+    <label for="ask-question" class="t-label t-muted">
+      {t('ask.composer')}
+    </label>
+    <div class="field">
+      <textarea
+        id="ask-question"
+        name="question"
+        rows="2"
+        maxlength={ASK.questionMaxLength}
+        enterkeyhint="send"
+        autocomplete="off"
+        placeholder={t('ask.placeholder')}
+        aria-describedby="ask-hint"
+      ></textarea>
+    </div>
+    <div class="row">
+      <p id="ask-hint" class="t-code t-muted hint">
+        {t('ask.hint')}
+      </p>
+      <button type="submit" class="t-label send" data-send>
+        {t('ask.send')}
+        <Icon name="arrow-right" />
+      </button>
+    </div>
+    <div class="row">
+      <p class="t-code t-muted">
+        <span data-left>{strings.questionsLeft.replace('{n}', String(max))}</span>
+        <span aria-hidden="true"> · </span>
+        <span data-chars>0 / {ASK.questionMaxLength}</span>
+      </p>
+      <button type="button" class="t-label reset" data-new>
+        <Icon name="plus" />
+        {t('ask.newConversation')}
+      </button>
+    </div>
+  </form>
+
+  <div class="sr-only" role="status" data-status></div>
+
+  <AnswerTemplates />
+</section>
+
+<script>
+  import '@/scripts/ask'
+</script>
+
+<style>
+  .conversation {
+    --panel-pad: clamp(20px, 3vw, 32px);
+
+    min-width: 0;
+    border: 1px solid var(--line);
+  }
+
+  /* Without JavaScript only the links to the CV show; with it, only the assistant. */
+  :global(:root:not([data-js])) .js-only,
+  :global(:root[data-js]) .no-js {
+    display: none;
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 16px var(--panel-pad);
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* ---------- Starters (before the first question) ---------- */
+  .starters {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 32px var(--panel-pad);
+  }
+
+  .starters[hidden] {
+    display: none;
+  }
+
+  .starter-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  /* Four starters: two by two when there's room, never three and one. */
+  @media (min-width: 600px) {
+    .starter-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .starter-list li {
+    display: flex;
+  }
+
+  .starter {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 168px;
+    padding: 20px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .starter-question {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.125rem;
+    line-height: 1.3;
+  }
+
+  .starter-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .corner {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border: 0 solid var(--line-strong);
+    pointer-events: none;
+    transition: border-color 140ms linear;
+  }
+
+  .corner--tl {
+    top: 0;
+    left: 0;
+    border-width: 2px 0 0 2px;
+  }
+
+  .corner--tr {
+    top: 0;
+    right: 0;
+    border-width: 2px 2px 0 0;
+  }
+
+  .corner--bl {
+    bottom: 0;
+    left: 0;
+    border-width: 0 0 2px 2px;
+  }
+
+  .corner--br {
+    right: 0;
+    bottom: 0;
+    border-width: 0 2px 2px 0;
+  }
+
+  @media (hover: hover) {
+    .starter:hover .corner {
+      border-color: var(--accent);
+    }
+
+    .starter:hover .starter-cta {
+      color: var(--accent);
+    }
+  }
+
+  /* ---------- States ---------- */
+  .state {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px var(--panel-pad) 32px;
+  }
+
+  .state[hidden] {
+    display: none;
+  }
+
+  .composing-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cursor {
+    width: 8px;
+    height: 14px;
+    background: var(--accent);
+  }
+
+  .scan {
+    position: relative;
+    height: 2px;
+    overflow: hidden;
+    background: var(--line);
+  }
+
+  .scan span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 28%;
+    background: var(--cobalt);
+    translate: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cursor {
+      animation: blink 1s steps(1, end) infinite;
+    }
+
+    .scan span {
+      animation: scan 1.4s linear infinite;
+    }
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes scan {
+    from {
+      translate: -100% 0;
+    }
+
+    to {
+      translate: 360% 0;
+    }
+  }
+
+  .failed {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 var(--panel-pad) 32px;
+    padding: 16px 20px;
+    border: 1px solid var(--line-strong);
+  }
+
+  .failed-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--ink);
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 140ms linear;
+  }
+
+  @media (hover: hover) {
+    .outline:hover {
+      border-color: var(--ink);
+    }
+  }
+
+  .limit-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    background: var(--inverse);
+    color: var(--ink-inverse);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut-md)), calc(100% - var(--cut-md)) 100%, 0 100%);
+  }
+
+  .limit-eyebrow {
+    color: var(--inv-muted);
+  }
+
+  .limit-actions,
+  .unavailable-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .offline {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 8px;
+    border: 1px solid var(--signal);
+    color: var(--signal);
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 2px;
+    background: var(--signal);
+  }
+
+  .unavailable-text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .unavailable-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
+
+  /* ---------- Without JavaScript ---------- */
+  .no-js {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 32px var(--panel-pad);
+  }
+
+  .no-js-links {
+    border-top: 1px solid var(--line);
+  }
+
+  .no-js-links li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .no-js-links a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    min-height: 52px;
+    padding: 8px 0;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .no-js-section {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ---------- Composer ---------- */
+  .composer {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px var(--panel-pad) 32px;
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .composer[hidden] {
+    display: none;
+  }
+
+  .field {
+    display: flex;
+    padding: 12px 16px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg);
+  }
+
+  .field:has(textarea:focus-visible) {
+    box-shadow: var(--focus-ring);
+  }
+
+  textarea {
+    width: 100%;
+    min-block-size: 2lh;
+    max-block-size: 8lh;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.125rem;
+    line-height: 1.55;
+    resize: none;
+    field-sizing: content;
+  }
+
+  textarea:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+
+  textarea::placeholder {
+    color: var(--ink-muted);
+    opacity: 1;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+
+  /* The filled face is a layer: a clip-path on the button itself would also clip its focus ring. */
+  .send {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-left: auto;
+    padding: 0 24px;
+    border: 0;
+    background: transparent;
+    color: var(--on-cobalt);
+    cursor: pointer;
+    transition: color 140ms linear;
+  }
+
+  /* Touch keyboards have no Shift key: the hint only applies to physical keyboards. */
+  @media (pointer: coarse) {
+    .hint {
+      display: none;
+    }
+  }
+
+  .send::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--cobalt);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut-sm)), calc(100% - var(--cut-sm)) 100%, 0 100%);
+    transition: background-color 140ms linear;
+  }
+
+  @media (hover: hover) {
+    .send:not(:disabled):hover {
+      color: var(--ink-inverse);
+    }
+
+    .send:not(:disabled):hover::before {
+      background: var(--inverse);
+    }
+
+    .reset:not(:disabled):hover {
+      color: var(--ink);
+    }
+  }
+
+  .reset {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    cursor: pointer;
+  }
+
+  .send:disabled,
+  .reset:disabled,
+  .starter:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .conversation[data-busy] .field {
+    opacity: 0.4;
+  }
+</style>
