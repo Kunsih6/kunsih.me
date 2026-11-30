@@ -3,6 +3,12 @@ import NavControl from '@/components/common/NavControl.astro'
 import { languages, locales } from '@/i18n/ui'
 import { getLang, localizedPath, useTranslations } from '@/i18n/utils'
 
+interface Props {
+  /** The current page's path without the locale prefix (e.g. `ask`): each language links to it. */
+  path?: string
+}
+
+const { path = '' } = Astro.props
 const lang = getLang(Astro.currentLocale)
 const t = useTranslations(lang)
 ---
@@ -12,7 +18,7 @@ const t = useTranslations(lang)
     <>
       {i > 0 && <span aria-hidden="true">/</span>}
       <NavControl
-        href={localizedPath(l)}
+        href={localizedPath(l, path)}
         hreflang={l}
         lang={l}
         aria-current={l === lang ? 'page' : undefined}

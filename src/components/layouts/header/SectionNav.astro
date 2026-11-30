@@ -3,15 +3,21 @@ import type { HTMLAttributes } from 'astro/types'
 import NavControl from '@/components/common/NavControl.astro'
 import { getLang, useTranslations } from '@/i18n/utils'
 
-type Props = HTMLAttributes<'nav'>
+type Props = HTMLAttributes<'nav'> & {
+  /**
+   * The home page's path, on any other page (`''` on the home page). The links then lead back to
+   * the sections, and the scroll spy, which only follows `#` links, leaves them alone.
+   */
+  base?: string
+}
 
-const { class: className, ...rest } = Astro.props
+const { base = '', class: className, ...rest } = Astro.props
 const t = useTranslations(getLang(Astro.currentLocale))
 
 const links = [
-  { href: '#experience', label: t('nav.experience') },
-  { href: '#stack', label: t('nav.stack') },
-  { href: '#contact', label: t('nav.contact') },
+  { href: `${base}#experience`, label: t('nav.experience') },
+  { href: `${base}#stack`, label: t('nav.stack') },
+  { href: `${base}#contact`, label: t('nav.contact') },
 ]
 ---
 
@@ -21,6 +27,8 @@ const links = [
       {link.label}
     </NavControl>
   ))}
+  <!-- After the section links, such as the link to the ask page. -->
+  <slot />
 </nav>
 
 <script>

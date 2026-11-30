@@ -40,6 +40,8 @@
   --cut-md: 16px;
   --cut-lg: 32px;
   --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+  /* Only for what floats over the page, such as the open phone menu. */
+  --shadow-float: 0 16px 40px -8px #000000cc;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -61,4 +63,5 @@
   --inv-muted: #9aa2ad;
   --inv-line-strong: #6c7480;
   --inv-accent: #4d9eea;
+  --shadow-float: 0 16px 40px -12px #0b0c0e33;
 }

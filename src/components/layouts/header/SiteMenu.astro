@@ -1,0 +1,147 @@
+---
+/*
+ * Below 768px, the header's navigation and controls (the slot) fold into a panel that a Menu button
+ * opens. It's a native popover, so it works without JavaScript and closes with Escape or a click
+ * outside. From 768px the panel is `display: contents`: its children sit in the header bar.
+ */
+import Icon from '@/components/common/Icon.astro'
+import { getLang, useTranslations } from '@/i18n/utils'
+
+const t = useTranslations(getLang(Astro.currentLocale))
+---
+
+<button type="button" class="menu-button t-label" popovertarget="site-menu" aria-controls="site-menu" data-menu-button>
+  <span class="when-closed">
+    {t('nav.menu')}
+    <Icon name="menu" />
+  </span>
+  <span class="when-open">
+    {t('nav.close')}
+    <Icon name="close" />
+  </span>
+</button>
+
+<div id="site-menu" class="menu" popover="auto" data-menu>
+  <slot />
+</div>
+
+<script>
+  const menu = document.querySelector<HTMLElement>('[data-menu]')
+  const button = document.querySelector<HTMLButtonElement>('[data-menu-button]')
+
+  if (menu && button) {
+    // The panel is a popover only while it's a panel; in the bar it's plain content.
+    const wide = matchMedia('(min-width: 768px)')
+    const sync = () => {
+      if (wide.matches) {
+        if (menu.matches(':popover-open')) {
+          menu.hidePopover()
+        }
+        menu.removeAttribute('popover')
+      } else if (!menu.hasAttribute('popover')) {
+        menu.setAttribute('popover', 'auto')
+      }
+    }
+    wide.addEventListener('change', sync)
+    sync()
+
+    menu.addEventListener('toggle', (event) => {
+      button.toggleAttribute('data-open', (event as ToggleEvent).newState === 'open')
+    })
+
+    // A section link scrolls the page behind the panel, so the panel gets out of the way.
+    menu.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('a') && menu.matches(':popover-open')) {
+        menu.hidePopover()
+      }
+    })
+  }
+</script>
+
+<style>
+  .menu-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    background: var(--inverse);
+    color: var(--ink-inverse);
+    cursor: pointer;
+  }
+
+  .when-closed,
+  .when-open {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .when-open,
+  .menu-button[data-open] .when-closed {
+    display: none;
+  }
+
+  .menu-button[data-open] .when-open {
+    display: inline-flex;
+  }
+
+  @media (min-width: 768px) {
+    .menu-button {
+      display: none;
+    }
+
+    /* In the bar: the children take part in its layout, whether or not it's still a popover. */
+    .menu {
+      display: contents;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .menu {
+      position: fixed;
+      inset: var(--nav-h) 0 auto;
+      width: auto;
+      height: auto;
+      max-height: calc(100dvh - var(--nav-h));
+      margin: 0;
+      padding: 8px var(--gutter) 24px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border: 0;
+      border-bottom: 1px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--ink);
+      box-shadow: var(--shadow-float);
+    }
+
+    .menu:popover-open {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+  }
+
+  /* Unfolds from the top: both ends of the clip are `inset()`, so it can interpolate. */
+  @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+    .menu {
+      clip-path: inset(0 0 100% 0);
+      transition:
+        clip-path 160ms linear,
+        display 160ms,
+        overlay 160ms;
+      transition-behavior: allow-discrete;
+    }
+
+    /* Open below the bottom edge, so the shadow isn't clipped. */
+    .menu:popover-open {
+      clip-path: inset(0 0 -64px 0);
+    }
+
+    @starting-style {
+      .menu:popover-open {
+        clip-path: inset(0 0 100% 0);
+      }
+    }
+  }
+</style>

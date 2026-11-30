@@ -1,0 +1,67 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import { getLang, localizedPath, useTranslations } from '@/i18n/utils'
+
+type Props = Omit<HTMLAttributes<'a'>, 'href'> & {
+  /** On the ask page: marked as the current page. */
+  current?: boolean
+}
+
+// `rest` carries the caller's style scope, so the header's rules apply to this link.
+const { current = false, class: className, ...rest } = Astro.props
+const lang = getLang(Astro.currentLocale)
+const t = useTranslations(lang)
+---
+
+<a
+  href={localizedPath(lang, 'ask')}
+  class:list={['ask', 't-label', className]}
+  aria-current={current ? 'page' : undefined}
+  {...rest}
+>
+  {t('nav.ask')}
+</a>
+
+<style>
+  /* A page, not a section of this one: the brackets set it apart from the section links. */
+  .ask {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    /* The section links' padding, which is narrower when they scroll on a row of their own. */
+    padding: 0 var(--nav-link-pad, 12px);
+    color: var(--ink-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 140ms linear;
+  }
+
+  /*
+   * The brackets are drawn by CSS, so the markup has no spaces around them, and the empty
+   * alternative text keeps screen readers from reading them. A browser without that syntax keeps
+   * the first `content` and shows them too.
+   */
+  .ask::before {
+    content: '[';
+    content: '[' / '';
+  }
+
+  .ask::after {
+    content: ']';
+    content: ']' / '';
+  }
+
+  /* Like a current section link: the accent color and an underline, so color isn't the only sign. */
+  .ask[aria-current='page'] {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+  }
+
+  @media (hover: hover) {
+    .ask:not([aria-current]):hover {
+      color: var(--ink);
+    }
+  }
+</style>

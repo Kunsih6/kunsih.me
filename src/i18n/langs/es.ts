@@ -17,6 +17,8 @@ export default {
     stack: 'Stack',
     contact: 'Contacto',
     ask: 'Preguntar',
+    menu: 'Menú',
+    close: 'Cerrar',
   },
   status: {
     available: 'Disponible',

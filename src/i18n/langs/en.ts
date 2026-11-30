@@ -15,6 +15,8 @@ const en = {
     stack: 'Stack',
     contact: 'Contact',
     ask: 'Ask',
+    menu: 'Menu',
+    close: 'Close',
   },
   status: {
     available: 'Available',

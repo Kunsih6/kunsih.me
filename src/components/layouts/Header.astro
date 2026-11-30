@@ -1,7 +1,9 @@
 ---
 import Wordmark from '@/components/common/Wordmark.astro'
+import AskLink from '@/components/layouts/header/AskLink.astro'
 import LanguageSwitch from '@/components/layouts/header/LanguageSwitch.astro'
 import SectionNav from '@/components/layouts/header/SectionNav.astro'
+import SiteMenu from '@/components/layouts/header/SiteMenu.astro'
 import StatusBadge from '@/components/layouts/header/StatusBadge.astro'
 import ThemeToggle from '@/components/layouts/header/ThemeToggle.astro'
 import { site } from '@/config/site'
@@ -15,24 +17,39 @@ const { minimal = false } = Astro.props
 const lang = getLang(Astro.currentLocale)
 const t = useTranslations(lang)
 const home = localizedPath(lang)
+
+const trim = (path: string) => path.replace(/\/+$/, '') || '/'
+const path = trim(Astro.url.pathname)
+const isHome = path === trim(home)
+const onAsk = path === trim(localizedPath(lang, 'ask'))
 ---
 
 <header class="header">
   <div class="bar">
-    <a href={minimal ? home : '#top'} class="brand">
+    <a href={isHome ? '#top' : home} class="brand">
       <Wordmark />
       <span class="sr-only">
         {site.brand} — {t('a11y.home')}
       </span>
     </a>
 
-    {!minimal && <SectionNav class="bar-links" />}
+    <!-- On phones Ask stays in the bar; from 768px it follows Contact in the section links. -->
+    <AskLink class="ask-bar" current={onAsk} />
 
-    <div class="controls">
-      <StatusBadge class="bar-status" />
-      <LanguageSwitch />
-      <ThemeToggle />
-    </div>
+    <SiteMenu>
+      {!minimal && (
+        <SectionNav class="bar-links" base={isHome ? '' : home}>
+          <AskLink class="ask-nav" current={onAsk} />
+        </SectionNav>
+      )}
+
+      <div class="controls">
+        <StatusBadge class="bar-status" />
+        {minimal && <AskLink class="ask-controls" current={onAsk} />}
+        <LanguageSwitch path={onAsk ? 'ask' : ''} />
+        <ThemeToggle />
+      </div>
+    </SiteMenu>
   </div>
 
   <!-- Reading progress, scaled with the page scroll by a scroll-driven animation. -->
@@ -115,7 +132,68 @@ const home = localizedPath(lang)
     }
   }
 
-  @media (max-width: 920px) {
+  @media (min-width: 768px) {
+    /* `.bar` outweighs the link's own `display`. */
+    .bar .ask-bar {
+      display: none;
+    }
+  }
+
+  /* Phones: brand, Ask and Menu in the bar; the links and controls fill the menu panel. */
+  @media (max-width: 767px) {
+    .bar {
+      column-gap: 8px;
+    }
+
+    .brand {
+      margin-right: auto;
+    }
+
+    /* `.bar` outweighs the link's own `display`. */
+    .bar .ask-controls,
+    .bar .ask-nav {
+      display: none;
+    }
+
+    .bar-links {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .bar-links :global(.link) {
+      min-height: 56px;
+      padding: 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 1.125rem;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .controls {
+      flex-wrap: wrap;
+      gap: 16px 24px;
+    }
+
+    /* The badge has room here: show all of it, at every width. */
+    .bar-status {
+      flex-basis: 100%;
+      margin-right: 0;
+    }
+
+    .controls :global(.status) {
+      display: flex;
+    }
+
+    .controls :global(.status-more) {
+      display: inline;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 920px) {
     .bar-links {
       order: 3;
       /* Full bleed: span the gutters on both sides (at this width the bar's padding is the gutter). */
