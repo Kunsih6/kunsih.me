@@ -11,8 +11,9 @@
     "build": "astro build",
     "preview": "astro build && wrangler dev",
     "cf:deploy": "astro build && wrangler deploy",
+    "cf:types": "wrangler types",
     "astro": "astro",
-    "check": "astro sync && eslint . && tsc --noEmit",
+    "check": "astro sync && eslint . && tsc --noEmit && tsc --noEmit -p src/scripts",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix"
   },

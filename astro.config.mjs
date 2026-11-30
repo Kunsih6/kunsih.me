@@ -1,5 +1,6 @@
 // @ts-check
 import { rename, rmdir } from 'node:fs/promises'
+import cloudflare from '@astrojs/cloudflare'
 import sitemap from '@astrojs/sitemap'
 import { defineConfig, fontProviders } from 'astro/config'
 
@@ -28,6 +29,16 @@ function localeNotFoundPages() {
 export default defineConfig({
   site: 'https://kunsih.me',
   trailingSlash: 'ignore',
+
+  // Pages stay prerendered; only routes with `prerender = false` (the ask API) run in the Worker.
+  adapter: cloudflare({
+    // The share images render with sharp, which only runs in Node.
+    prerenderEnvironment: 'node',
+    // Optimize at build time only, so no Images binding is provisioned.
+    imageService: 'compile',
+  }),
+  // No sessions: without this, the adapter provisions a KV namespace for them.
+  session: false,
 
   i18n: {
     defaultLocale,

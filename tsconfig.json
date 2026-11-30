@@ -7,5 +7,7 @@
     }
   },
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist"]
+  // Browser scripts have their own project: the Worker types in worker-configuration.d.ts
+  // redeclare `Element` and hide DOM methods such as `append()`.
+  "exclude": ["dist", "src/scripts"]
 }
