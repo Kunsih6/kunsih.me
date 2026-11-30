@@ -1,4 +1,5 @@
 ---
+import Ask from '@/components/sections/Ask.astro'
 import Contact from '@/components/sections/Contact.astro'
 import Experience from '@/components/sections/Experience.astro'
 import Hero from '@/components/sections/Hero.astro'
@@ -15,5 +16,6 @@ const t = useTranslations(getLang(Astro.currentLocale))
   <Profile />
   <Experience />
   <Stack />
+  <Ask />
   <Contact />
 </BaseLayout>

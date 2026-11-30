@@ -1,0 +1,170 @@
+---
+import Icon from '@/components/common/Icon.astro'
+import SectionHeader from '@/components/common/SectionHeader.astro'
+import SectionLayout from '@/components/layouts/SectionLayout.astro'
+import { getLang, localizedPath, useTranslations } from '@/i18n/utils'
+import { ASK } from '@/server/ask/config'
+
+const lang = getLang(Astro.currentLocale)
+const t = useTranslations(lang)
+const action = localizedPath(lang, 'ask')
+const questions = (['experience', 'architecture', 'next'] as const).map((key) => t(`ask.starters.${key}`))
+---
+
+<!-- A plain form and links: they open the ask page with the question filled in, with or without JavaScript. -->
+<SectionLayout id="ask" spacing="bottom" aria-labelledby="ask-title">
+  <div class="band">
+    <SectionHeader
+      index={5}
+      eyebrow={t('ask.eyebrow')}
+      title={t('ask.band.title')}
+      titleId="ask-title"
+      intro={t('ask.band.intro')}
+    />
+
+    <div class="side" data-reveal="up">
+      <form action={action} method="get" class="form">
+        <label for="home-ask" class="t-label t-muted">
+          {t('ask.composer')}
+        </label>
+        <div class="row">
+          <input
+            id="home-ask"
+            name="q"
+            type="text"
+            maxlength={ASK.questionMaxLength}
+            placeholder={t('ask.placeholder')}
+            enterkeyhint="go"
+            autocomplete="off"
+          />
+          <button type="submit" class="t-label send">
+            {t('ask.band.submit')}
+            <Icon name="arrow-right" />
+          </button>
+        </div>
+      </form>
+
+      <ul role="list" class="questions">
+        {questions.map((question) => (
+          <li>
+            <a href={`${action}?q=${encodeURIComponent(question)}`}>
+              <span>{question}</span>
+              <Icon name="arrow-right" />
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <p class="t-code t-muted">{t('ask.band.note').replace('{n}', String(ASK.questionsPerConversation))}</p>
+    </div>
+  </div>
+</SectionLayout>
+
+<style>
+  .band {
+    display: grid;
+    gap: 0 96px;
+  }
+
+  @media (min-width: 1024px) {
+    .band {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: start;
+    }
+  }
+
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  input {
+    flex: 1 1 260px;
+    min-width: 0;
+    min-height: 52px;
+    padding: 0 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: 0;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.125rem;
+  }
+
+  input::placeholder {
+    color: var(--ink-muted);
+    opacity: 1;
+  }
+
+  /* The filled face is a layer: a clip-path on the button itself would also clip its focus ring. */
+  .send {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 52px;
+    padding: 0 24px;
+    border: 0;
+    background: transparent;
+    color: var(--on-cobalt);
+    cursor: pointer;
+    transition: color 140ms linear;
+  }
+
+  .send::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--cobalt);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut-sm)), calc(100% - var(--cut-sm)) 100%, 0 100%);
+    transition: background-color 140ms linear;
+  }
+
+  .questions {
+    border-top: 1px solid var(--line);
+  }
+
+  .questions li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .questions a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 52px;
+    padding: 8px 0;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  @media (hover: hover) {
+    .send:hover {
+      color: var(--ink-inverse);
+    }
+
+    .send:hover::before {
+      background: var(--inverse);
+    }
+
+    .questions a:hover {
+      color: var(--accent);
+    }
+  }
+</style>

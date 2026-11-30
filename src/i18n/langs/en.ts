@@ -112,6 +112,12 @@ const en = {
       stack: 'Which technologies do you use?',
       contact: 'How can I reach you?',
     },
+    band: {
+      title: 'Ask about my experience.',
+      intro: 'An AI model answers from my CV, with the same roles and stack you see on this page.',
+      submit: 'Ask',
+      note: 'Opens the ask page · {n} questions per conversation',
+    },
   },
 }
 

@@ -110,5 +110,11 @@ export default {
       stack: '¿Qué tecnologías usas?',
       contact: '¿Cómo puedo contactarte?',
     },
+    band: {
+      title: 'Pregunta sobre mi experiencia.',
+      intro: 'Un modelo de IA responde a partir de mi CV, con los mismos roles y el stack que ves en esta página.',
+      submit: 'Preguntar',
+      note: 'Abre la página de preguntas · {n} preguntas por conversación',
+    },
   },
 } satisfies Messages
