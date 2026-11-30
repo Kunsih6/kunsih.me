@@ -45,6 +45,10 @@ const en = {
     description: 'The page you are looking for does not exist or was moved.',
     cta: 'Go to the home page',
   },
+  ask: {
+    // The answer the API sends when the model declines a question.
+    offTopic: 'I only answer questions about my professional background: my roles, my stack and how I work.',
+  },
 }
 
 export type Messages = typeof en

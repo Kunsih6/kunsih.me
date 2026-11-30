@@ -20,6 +20,8 @@ export interface Role {
 }
 
 export interface StackGroup {
+  /** The same in every language: the ask API refers to a group by it. */
+  id: 'frontend' | 'backend' | 'architecture' | 'quality'
   title: string
   items: string[]
 }
@@ -193,6 +195,7 @@ const en: CV = {
     title: 'Frontend specialist, full stack engineer.',
     groups: [
       {
+        id: 'frontend',
         title: 'Frontend',
         items: [
           'TypeScript',
@@ -203,6 +206,7 @@ const en: CV = {
         ],
       },
       {
+        id: 'backend',
         title: 'Backend and data',
         items: [
           'Node.js',
@@ -213,6 +217,7 @@ const en: CV = {
         ],
       },
       {
+        id: 'architecture',
         title: 'Architecture',
         items: [
           'Microservices',
@@ -222,6 +227,7 @@ const en: CV = {
         ],
       },
       {
+        id: 'quality',
         title: 'Quality and delivery',
         items: [
           'Jest · Vitest',
@@ -374,6 +380,7 @@ const es: CV = {
     title: 'Especialista en frontend, ingeniero full stack.',
     groups: [
       {
+        id: 'frontend',
         title: 'Frontend',
         items: [
           'TypeScript',
@@ -384,6 +391,7 @@ const es: CV = {
         ],
       },
       {
+        id: 'backend',
         title: 'Backend y datos',
         items: [
           'Node.js',
@@ -394,6 +402,7 @@ const es: CV = {
         ],
       },
       {
+        id: 'architecture',
         title: 'Arquitectura',
         items: [
           'Microservicios',
@@ -403,6 +412,7 @@ const es: CV = {
         ],
       },
       {
+        id: 'quality',
         title: 'Calidad y entrega',
         items: [
           'Jest · Vitest',

@@ -34,3 +34,6 @@ pnpm-debug.log*
 
 # Wrangler local secrets
 .dev.vars*
+
+# Notes for the ask API, uploaded to KV with `pnpm knowledge:push`
+private/

@@ -46,4 +46,7 @@ export default {
     description: 'La página que buscas no existe o se movió.',
     cta: 'Ir al inicio',
   },
+  ask: {
+    offTopic: 'Solo respondo preguntas sobre mi trayectoria profesional: mis roles, mi stack y cómo trabajo.',
+  },
 } satisfies Messages

@@ -12,6 +12,8 @@
     "preview": "astro build && wrangler dev",
     "cf:deploy": "astro build && wrangler deploy",
     "cf:types": "wrangler types",
+    "knowledge:push": "wrangler kv key put experience --path=private/experience.md --binding=KNOWLEDGE --remote",
+    "knowledge:push:local": "wrangler kv key put experience --path=private/experience.md --binding=KNOWLEDGE --local",
     "astro": "astro",
     "check": "astro sync && eslint . && tsc --noEmit && tsc --noEmit -p src/scripts",
     "lint": "eslint .",

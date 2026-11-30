@@ -11,5 +11,14 @@
     "directory": "./dist",
     "not_found_handling": "404-page"
   },
+  // The experience notes the ask API adds to the CV. Upload them with `pnpm knowledge:push`.
+  "kv_namespaces": [
+    { "binding": "KNOWLEDGE", "id": "99fa5b9deaa3434780857e16ee983aef" }
+  ],
+  // Rate and daily limits of the ask API.
+  "durable_objects": {
+    "bindings": [{ "name": "ASK_LIMITER", "class_name": "AskLimiter" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["AskLimiter"] }],
   "observability": { "enabled": true }
 }
