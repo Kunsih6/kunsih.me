@@ -91,7 +91,7 @@ const en: CV = {
         company: 'ComparaOnline',
         title: 'Frontend Engineer',
         start: '2023-01',
-        end: null,
+        end: '2026-11',
         summary: 'Platform to quote and compare insurance and financial products in Latin America: Chile, Colombia and Brazil.',
         team: 'Teams of 3 to 8 people from different Latin American countries.',
         highlights: [
@@ -272,7 +272,7 @@ const es: CV = {
         company: 'ComparaOnline',
         title: 'Frontend Engineer',
         start: '2023-01',
-        end: null,
+        end: '2026-11',
         summary: 'Plataforma para cotizar y comparar seguros y productos financieros en Latinoamérica: Chile, Colombia y Brasil.',
         team: 'Equipos de 3 a 8 personas de distintos países de Latinoamérica.',
         highlights: [
