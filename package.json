@@ -17,8 +17,11 @@
     "lint:fix": "eslint . --fix"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@astrojs/cloudflare": "^14.4.9",
     "@astrojs/sitemap": "^3.7.4",
-    "astro": "^7.4.11"
+    "astro": "^7.4.11",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@antfu/eslint-config": "^10.0.0",
@@ -30,6 +33,6 @@
     "satori": "^0.63.2",
     "sharp": "^0.35.5",
     "typescript": "~6.0.3",
-    "wrangler": "^4.160.0"
+    "wrangler": "^4.169.1"
   }
 }
