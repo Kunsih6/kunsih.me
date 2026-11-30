@@ -47,9 +47,18 @@ Use the `@/` alias (`src/`) instead of `../` imports; same-folder imports may st
 - Satori reads only static TTF/OTF fonts, so `src/assets/og/` holds static instances. Each font's SIL OFL license must stay next to it.
 - The card's colors copy the dark tokens of `src/styles/tokens.css`; change both together.
 
+## Ask API
+
+- Pages stay prerendered; only routes with `export const prerender = false` (the ask API) run in the Worker. Server-only code lives in `src/server/`, and `src/worker.ts`, the Worker entry, must export every Durable Object class.
+- After changing bindings in `wrangler.jsonc`, run `pnpm cf:types` and commit `worker-configuration.d.ts`: CI has no `.dev.vars`, so it can't regenerate the secret's type.
+- Browser scripts (`src/scripts/`) are type-checked as a separate project: the Worker types redeclare `Element` and hide DOM methods such as `append()`.
+- The Claude API key is the Worker secret `ANTHROPIC_API_KEY`, and `.dev.vars` locally. The experience notes are `private/experience.md`, uploaded to KV with `pnpm knowledge:push` and `pnpm knowledge:push:local`. Git ignores both files, and anything in the notes can be quoted back to a visitor.
+- The model picks role ids, highlight numbers and stack items; their text always comes from `cv.ts`, rendered as templates in `AnswerTemplates.astro`. A new block type needs its schema (`schema.ts`), its cleanup (`sanitize.ts`) and a template.
+- Keep the global daily limit in `src/server/ask/config.ts` low enough that a month of it stays under the Claude Console spend limit.
+
 ## Deployment
 
-- In `public/_headers`, only fingerprinted files (`/_astro/`) may get the immutable cache: rules match by path, so a file whose name stays the same when its content changes would stay stale for a year.
+- In `public/_headers`, only fingerprinted files (`/_astro/`) may get the immutable cache: rules match by path, so a file whose name stays the same when its content changes would stay stale for a year. Responses from Worker code don't get these headers: the ask API sets its own.
 - The `workers.dev` URL and the preview URLs are public. Preview URLs are served with `X-Robots-Tag: noindex`; the `workers.dev` copy of the site is not, and only its canonical links point search engines to `https://kunsih.me`. Once the custom domain serves the site, set `workers_dev: false`.
 - `pnpm preview` serves the build with Wrangler at `http://localhost:8787`, the way Cloudflare does (404 pages, trailing-slash redirects, headers). `pnpm cf:deploy` needs `wrangler login` once. Don't name a script `deploy`: `pnpm deploy` is a built-in pnpm command.
 - CI/CD is Cloudflare Workers Builds, connected to the GitHub repository. Every push to `main` runs the build command `pnpm check && pnpm build` and then the deploy command `npx wrangler deploy`, so a lint or type error fails the build and nothing is deployed. With "Enable Preview Builds" on (Settings > Build > Branch control), pushes to other branches get a preview build, and its URL is posted on the pull request.
