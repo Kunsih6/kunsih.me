@@ -1,0 +1,53 @@
+---
+/* A role's stack, one chip per technology, in the role card and the role rows. */
+import TechIcon from '@/components/common/TechIcon.astro'
+import { getLang, useTranslations } from '@/i18n/utils'
+
+interface Props {
+  items: string[]
+}
+
+const { items } = Astro.props
+const t = useTranslations(getLang(Astro.currentLocale))
+---
+
+<div class="role-stack">
+  <p class="t-label t-muted">{t('ask.stackLabel')}</p>
+  <ul role="list" class="chips">
+    {items.map((item) => (
+      <li class="t-code chip">
+        <TechIcon name={item} size={14} />
+        {item}
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .role-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    padding: 0 12px 0 8px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .chip :global(svg) {
+    color: var(--ink-muted);
+  }
+</style>

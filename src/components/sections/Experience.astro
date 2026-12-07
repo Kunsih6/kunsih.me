@@ -1,4 +1,5 @@
 ---
+import Corners from '@/components/common/Corners.astro'
 import Icon from '@/components/common/Icon.astro'
 import SectionHeader from '@/components/common/SectionHeader.astro'
 import SectionLayout from '@/components/layouts/SectionLayout.astro'
@@ -46,10 +47,7 @@ const { roles } = experience
 
         <div id={`${role.id}-panel`} class="panel" role="region" aria-labelledby={`${role.id}-tab`}>
           <div class="frame">
-            <span class="corner corner--tl" aria-hidden="true"></span>
-            <span class="corner corner--tr" aria-hidden="true"></span>
-            <span class="corner corner--bl" aria-hidden="true"></span>
-            <span class="corner corner--br" aria-hidden="true"></span>
+            <Corners onBorder />
 
             <div class="panel-body" data-panel-body>
               <div class="panel-head">
@@ -163,40 +161,9 @@ const { roles } = experience
   }
 
   .frame {
+    --corner-color: var(--accent);
+
     position: relative;
-  }
-
-  .corner {
-    position: absolute;
-    width: 16px;
-    height: 16px;
-    margin: -1px;
-    border: 0 solid var(--accent);
-    pointer-events: none;
-  }
-
-  .corner--tl {
-    top: 0;
-    left: 0;
-    border-width: 2px 0 0 2px;
-  }
-
-  .corner--tr {
-    top: 0;
-    right: 0;
-    border-width: 2px 2px 0 0;
-  }
-
-  .corner--bl {
-    bottom: 0;
-    left: 0;
-    border-width: 0 0 2px 2px;
-  }
-
-  .corner--br {
-    right: 0;
-    bottom: 0;
-    border-width: 0 2px 2px 0;
   }
 
   .panel-body {
@@ -255,13 +222,11 @@ const { roles } = experience
 
   @media (max-width: 919px) {
     .frame {
+      --corners: none;
+
       padding: 20px;
       border: 1px solid var(--accent);
       border-top: 0;
-    }
-
-    .corner {
-      display: none;
     }
 
     /* The tab already shows the company; the heading stays for screen readers. */

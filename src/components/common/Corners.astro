@@ -1,0 +1,62 @@
+---
+/*
+ * Corner brackets for a frame: put them as the first children of an element with
+ * `position: relative`. The parent styles them through custom properties, which reach them
+ * without :global(): `--corner-color` (default --line-strong), `--corner-fade`, a duration for
+ * color changes such as on hover (default none), and `--corners: none` to hide them.
+ */
+type Corner = 'tl' | 'tr' | 'bl' | 'br'
+
+interface Props {
+  /** Which corners to draw. */
+  at?: Corner[]
+  /** Draw them on the parent's 1px border instead of just inside it. */
+  onBorder?: boolean
+}
+
+const { at = ['tl', 'tr', 'bl', 'br'], onBorder = false } = Astro.props
+---
+
+{at.map((corner) => (
+  <span class:list={['corner', `corner--${corner}`, { 'on-border': onBorder }]} aria-hidden="true"></span>
+))}
+
+<style>
+  .corner {
+    position: absolute;
+    display: var(--corners, block);
+    width: 16px;
+    height: 16px;
+    border: 0 solid var(--corner-color, var(--line-strong));
+    pointer-events: none;
+    transition: border-color var(--corner-fade, 0s) linear;
+  }
+
+  .on-border {
+    margin: -1px;
+  }
+
+  .corner--tl {
+    top: 0;
+    left: 0;
+    border-width: 2px 0 0 2px;
+  }
+
+  .corner--tr {
+    top: 0;
+    right: 0;
+    border-width: 2px 2px 0 0;
+  }
+
+  .corner--bl {
+    bottom: 0;
+    left: 0;
+    border-width: 0 0 2px 2px;
+  }
+
+  .corner--br {
+    right: 0;
+    bottom: 0;
+    border-width: 0 2px 2px 0;
+  }
+</style>

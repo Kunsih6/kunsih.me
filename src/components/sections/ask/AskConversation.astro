@@ -1,5 +1,6 @@
 ---
 import ButtonLink from '@/components/common/ButtonLink.astro'
+import Corners from '@/components/common/Corners.astro'
 import Icon from '@/components/common/Icon.astro'
 import { cv } from '@/data/cv'
 import { getLang, localizedPath, useTranslations } from '@/i18n/utils'
@@ -62,10 +63,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
       {starters.map((starter, i) => (
         <li>
           <button type="button" class="starter" data-question={starter.question}>
-            <span class="corner corner--tl" aria-hidden="true"></span>
-            <span class="corner corner--tr" aria-hidden="true"></span>
-            <span class="corner corner--bl" aria-hidden="true"></span>
-            <span class="corner corner--br" aria-hidden="true"></span>
+            <Corners />
             <span class="t-code t-muted">
               N° {pad(i + 1)} — {starter.tag}
             </span>
@@ -257,6 +255,8 @@ const pad = (n: number) => String(n).padStart(2, '0')
   }
 
   .starter {
+    --corner-fade: 140ms;
+
     position: relative;
     flex: 1;
     display: flex;
@@ -286,42 +286,9 @@ const pad = (n: number) => String(n).padStart(2, '0')
     gap: 6px;
   }
 
-  .corner {
-    position: absolute;
-    width: 16px;
-    height: 16px;
-    border: 0 solid var(--line-strong);
-    pointer-events: none;
-    transition: border-color 140ms linear;
-  }
-
-  .corner--tl {
-    top: 0;
-    left: 0;
-    border-width: 2px 0 0 2px;
-  }
-
-  .corner--tr {
-    top: 0;
-    right: 0;
-    border-width: 2px 2px 0 0;
-  }
-
-  .corner--bl {
-    bottom: 0;
-    left: 0;
-    border-width: 0 0 2px 2px;
-  }
-
-  .corner--br {
-    right: 0;
-    bottom: 0;
-    border-width: 0 2px 2px 0;
-  }
-
   @media (hover: hover) {
-    .starter:hover .corner {
-      border-color: var(--accent);
+    .starter:hover {
+      --corner-color: var(--accent);
     }
 
     .starter:hover .starter-cta {

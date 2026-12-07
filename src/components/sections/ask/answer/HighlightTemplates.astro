@@ -1,0 +1,48 @@
+---
+/* Each highlight of each role, quoted on its own with corners only. */
+import Corners from '@/components/common/Corners.astro'
+import { cv } from '@/data/cv'
+import { getLang, useTranslations } from '@/i18n/utils'
+
+const lang = getLang(Astro.currentLocale)
+const t = useTranslations(lang)
+const { experience } = cv[lang]
+const pad = (n: number) => String(n).padStart(2, '0')
+---
+
+{experience.roles.flatMap((role) =>
+  role.highlights.map((highlight, i) => (
+    <template data-tpl={`highlight:${role.id}:${i}`}>
+      <figure class="highlight">
+        <Corners />
+        <blockquote class="highlight-text">{highlight}</blockquote>
+        <figcaption class="t-code t-muted">
+          {t('ask.highlightSource')
+            .replace('{company}', role.company)
+            .replace('{n}', pad(i + 1))}
+        </figcaption>
+      </figure>
+    </template>
+  )),
+)}
+
+<style>
+  .highlight {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 24px;
+  }
+
+  .highlight-text {
+    margin: 0;
+    max-width: 52ch;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.25rem;
+    line-height: 1.3;
+    text-wrap: pretty;
+  }
+</style>

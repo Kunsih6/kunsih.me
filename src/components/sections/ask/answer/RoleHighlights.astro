@@ -1,0 +1,39 @@
+---
+/* A role's highlights as a bulleted list, in the role card and the role rows. */
+interface Props {
+  items: string[]
+}
+
+const { items } = Astro.props
+---
+
+<ul role="list" class="role-highlights">
+  {items.map((highlight) => (
+    <li>
+      <span class="bullet" aria-hidden="true"></span>
+      <span>{highlight}</span>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .role-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--ink-muted);
+  }
+
+  .role-highlights li {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .bullet {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border: 1.5px solid var(--accent);
+  }
+</style>

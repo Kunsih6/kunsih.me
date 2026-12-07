@@ -1,0 +1,59 @@
+---
+/* The contact block: the inverse block of the contact section. */
+import ButtonLink from '@/components/common/ButtonLink.astro'
+import { site } from '@/config/site'
+import { cv } from '@/data/cv'
+import { getLang, useTranslations } from '@/i18n/utils'
+
+const lang = getLang(Astro.currentLocale)
+const t = useTranslations(lang)
+const { contact } = cv[lang]
+---
+
+<template data-tpl="contact">
+  <div class="contact">
+    <p class="t-label contact-eyebrow">{contact.eyebrow}</p>
+    <p class="contact-title">{t('ask.contactTitle')}</p>
+    <p class="t-body-lg">{contact.pitch}</p>
+    <div class="contact-actions">
+      <ButtonLink href={`mailto:${contact.email}`} inverse>
+        {contact.emailCta}
+      </ButtonLink>
+      <ButtonLink href={site.social.linkedin} variant="ghost" inverse external>
+        {contact.linkedinCta}
+      </ButtonLink>
+    </div>
+  </div>
+</template>
+
+<style>
+  .contact {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: clamp(24px, 4vw, 40px);
+    background: var(--inverse);
+    color: var(--ink-inverse);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut-lg)), calc(100% - var(--cut-lg)) 100%, 0 100%);
+  }
+
+  .contact-eyebrow {
+    color: var(--inv-muted);
+  }
+
+  .contact-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.375rem, 2.3vw, 2rem);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    padding-top: 8px;
+  }
+</style>

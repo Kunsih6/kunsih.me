@@ -1,0 +1,145 @@
+---
+/*
+ * The stack groups of an answer, one card per technology. The script marks the items the answer
+ * mentions with `is-focus`.
+ */
+import Corners from '@/components/common/Corners.astro'
+import Icon from '@/components/common/Icon.astro'
+import TechIcon from '@/components/common/TechIcon.astro'
+import { cv } from '@/data/cv'
+import { getLang, useTranslations } from '@/i18n/utils'
+
+const lang = getLang(Astro.currentLocale)
+const t = useTranslations(lang)
+const { stack } = cv[lang]
+const pad = (n: number) => String(n).padStart(2, '0')
+---
+
+<template data-tpl="stack">
+  <div class="stack"></div>
+</template>
+
+{stack.groups.map((group) => (
+  <template data-tpl={`stack:${group.id}`}>
+    <div class="stack-group">
+      <div class="stack-group-head">
+        <p class="t-label t-muted">{group.title}</p>
+        <p class="t-code t-muted" aria-hidden="true">
+          {pad(group.items.length)}
+        </p>
+      </div>
+      <ul role="list" class="tech-grid">
+        {group.items.map((item) => (
+          <li class="tech" data-item={item}>
+            <Corners at={['tl', 'br']} onBorder />
+            <span class="tech-icons">
+              {item.split(' · ').map((name) => (
+                <span class="tech-tile">
+                  <TechIcon name={name} size={22} />
+                </span>
+              ))}
+            </span>
+            <span class="tech-name">{item}</span>
+            <span class="tech-mark">
+              <Icon name="spark" size={12} />
+              <span class="sr-only">{t('ask.mentioned')}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </template>
+))}
+
+<style>
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .stack-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .stack-group-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(136px, 100%), 1fr));
+    gap: 8px;
+  }
+
+  .tech {
+    --corner-color: var(--accent);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 112px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .tech-icons {
+    display: flex;
+    gap: 4px;
+    color: var(--ink-muted);
+  }
+
+  .tech-tile {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .tech-name {
+    font-weight: 500;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  .tech-mark {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    color: var(--accent);
+  }
+
+  /* The items the answer mentions. The mark also tells screen readers. */
+  .tech:not(.is-focus) {
+    --corners: none;
+  }
+
+  .tech:not(.is-focus) .tech-mark {
+    display: none;
+  }
+
+  .tech.is-focus {
+    border-color: var(--accent);
+    background: var(--frost);
+  }
+
+  .tech.is-focus .tech-icons {
+    color: var(--accent);
+  }
+
+  .tech.is-focus .tech-tile {
+    border-color: var(--accent);
+  }
+</style>

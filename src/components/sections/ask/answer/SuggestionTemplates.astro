@@ -1,0 +1,61 @@
+---
+/* The follow-up questions at the end of an answer, one button each. */
+import Icon from '@/components/common/Icon.astro'
+import { getLang, useTranslations } from '@/i18n/utils'
+
+const t = useTranslations(getLang(Astro.currentLocale))
+---
+
+<template data-tpl="suggestions">
+  <div class="suggestions">
+    <p class="t-label t-muted">{t('ask.askNext')}</p>
+    <div class="suggestion-list" data-list></div>
+  </div>
+</template>
+
+<template data-tpl="suggestion">
+  <button type="button" class="suggestion">
+    <span data-slot="label"></span>
+    <Icon name="arrow-right" />
+  </button>
+</template>
+
+<style>
+  .suggestions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .suggestion-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .suggestion {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 140ms linear;
+  }
+
+  @media (hover: hover) {
+    .suggestion:hover {
+      border-color: var(--ink);
+    }
+  }
+
+  .suggestion:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+</style>

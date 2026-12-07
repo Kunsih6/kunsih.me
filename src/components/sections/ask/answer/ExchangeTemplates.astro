@@ -1,0 +1,95 @@
+---
+/* An exchange of the thread (the question and the answer's slot), the answer's head and a text block. */
+import Icon from '@/components/common/Icon.astro'
+import { getLang, useTranslations } from '@/i18n/utils'
+
+const t = useTranslations(getLang(Astro.currentLocale))
+---
+
+<template data-tpl="exchange">
+  <li class="exchange">
+    <div class="question">
+      <p class="t-label who">{t('ask.you')}</p>
+      <p class="t-body-lg question-text" data-slot="question"></p>
+    </div>
+    <div class="answer" data-slot="answer"></div>
+  </li>
+</template>
+
+<template data-tpl="answer-head">
+  <p class="t-label answer-head">
+    <Icon name="spark" size={12} class="spark" />
+    {t('ask.answer')}
+  </p>
+</template>
+
+<template data-tpl="text">
+  <p class="t-body-lg text"></p>
+</template>
+
+<style>
+  .exchange {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 32px var(--panel-pad);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .question {
+    align-self: flex-end;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: min(80%, 60ch);
+    padding: 16px 20px;
+    background: var(--frost);
+  }
+
+  .who {
+    color: var(--accent);
+  }
+
+  .question-text {
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+
+  .answer {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .answer:empty {
+    display: none;
+  }
+
+  .answer-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink-muted);
+  }
+
+  .answer-head :global(.spark) {
+    color: var(--accent);
+  }
+
+  .text {
+    max-width: 62ch;
+  }
+
+  /* Each answer fades in once, when it arrives. */
+  @media (prefers-reduced-motion: no-preference) {
+    .answer {
+      transition: opacity 160ms linear;
+    }
+
+    @starting-style {
+      .answer {
+        opacity: 0;
+      }
+    }
+  }
+</style>
