@@ -54,6 +54,7 @@ Use the `@/` alias (`src/`) instead of `../` imports; same-folder imports may st
 - Browser scripts (`src/scripts/`) are type-checked as a separate project: the Worker types redeclare `Element` and hide DOM methods such as `append()`.
 - The Claude API key is the Worker secret `ANTHROPIC_API_KEY`, and `.dev.vars` locally. The experience notes are `private/experience.md`, uploaded to KV with `pnpm knowledge:push` and `pnpm knowledge:push:local`. Git ignores both files, and anything in the notes can be quoted back to a visitor.
 - The model picks role ids, highlight numbers and stack items; their text always comes from `cv.ts`, rendered as templates in `AnswerTemplates.astro`. A new block type needs its schema (`schema.ts`), its cleanup (`sanitize.ts`) and a template.
+- `TechIcon.astro` gives each stack item its icon, looked up by its name in either language: a Simple Icons logo, or a line icon from `Icon.astro` for a concept. An item it doesn't list gets a generic code icon, so add new technologies there.
 - Keep the global daily limit in `src/server/ask/config.ts` low enough that a month of it stays under the Claude Console spend limit.
 - `ASK_LIMITS=off` in `.dev.vars` lifts the per-visitor and global limits under `astro dev`, so local questions are capped only by the Console spend limit; a build ignores it. Set it to `on` instead of deleting the line: `pnpm cf:types` types it from `.dev.vars`.
 

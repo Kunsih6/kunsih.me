@@ -24,6 +24,7 @@
     "@astrojs/cloudflare": "^14.4.9",
     "@astrojs/sitemap": "^3.7.4",
     "astro": "^7.4.11",
+    "simple-icons": "^16.40.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {

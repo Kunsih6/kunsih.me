@@ -93,6 +93,7 @@ export default {
     expandRole: 'Ver el rol completo',
     collapseRole: 'Ver menos',
     stackLabel: 'Stack',
+    mentioned: 'Mencionado en la respuesta',
     highlightSource: 'De mi CV — {company} · logro {n}',
     contactTitle: 'Sigamos hablando por correo.',
     failed: 'Esta vez no pude obtener una respuesta.',

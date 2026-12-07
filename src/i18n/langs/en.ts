@@ -94,6 +94,7 @@ const en = {
     expandRole: 'See the whole role',
     collapseRole: 'Show less',
     stackLabel: 'Stack',
+    mentioned: 'Mentioned in the answer',
     // `{company}` is the role's company, `{n}` the highlight's number.
     highlightSource: 'From my CV — {company} · highlight {n}',
     contactTitle: 'Let\'s keep talking by email.',

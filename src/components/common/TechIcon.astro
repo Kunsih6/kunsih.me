@@ -1,0 +1,112 @@
+---
+/*
+ * The icon of one technology of the CV, by its name in either language: its logo from Simple Icons,
+ * or a line icon for a concept with no logo. A name not listed here gets a generic code icon.
+ */
+import type { ComponentProps } from 'astro/types'
+import type { SimpleIcon } from 'simple-icons'
+import {
+  siApachekafka,
+  siDocker,
+  siDotnet,
+  siElectron,
+  siExpress,
+  siFirebase,
+  siJenkins,
+  siJest,
+  siLighthouse,
+  siNestjs,
+  siNextdotjs,
+  siNodedotjs,
+  siNuxt,
+  siPostgresql,
+  siPrismic,
+  siQuasar,
+  siReact,
+  siRedux,
+  siStorybook,
+  siTailwindcss,
+  siTypeorm,
+  siTypescript,
+  siVitest,
+  siVuedotjs,
+  siVuetify,
+} from 'simple-icons'
+import Icon from '@/components/common/Icon.astro'
+
+interface Props {
+  name: string
+  size?: number
+  class?: string
+}
+
+type Glyph = SimpleIcon | ComponentProps<typeof Icon>['name']
+
+const glyphs: Record<string, Glyph> = {
+  TypeScript: siTypescript,
+  'Vue.js': siVuedotjs,
+  'Vue.js 3': siVuedotjs,
+  Nuxt: siNuxt,
+  Vuetify: siVuetify,
+  Quasar: siQuasar,
+  React: siReact,
+  'React Native': siReact,
+  Redux: siRedux,
+  'Next.js': siNextdotjs,
+  'Tailwind CSS': siTailwindcss,
+  Storybook: siStorybook,
+  Electron: siElectron,
+  'Node.js': siNodedotjs,
+  NestJS: siNestjs,
+  Express: siExpress,
+  PostgreSQL: siPostgresql,
+  TypeORM: siTypeorm,
+  'Apache Kafka': siApachekafka,
+  Firebase: siFirebase,
+  'Prismic CMS': siPrismic,
+  '.NET': siDotnet,
+  Razor: 'code',
+  Salesforce: 'cloud',
+  Jest: siJest,
+  Vitest: siVitest,
+  Lighthouse: siLighthouse,
+  'Jenkins (CI/CD)': siJenkins,
+  Docker: siDocker,
+  'REST APIs': 'braces',
+  'APIs REST': 'braces',
+  Microservices: 'microservices',
+  Microservicios: 'microservices',
+  'Hexagonal architecture': 'hexagon',
+  'Arquitectura hexagonal': 'hexagon',
+  'Event-driven architecture': 'events',
+  'Orientada a eventos': 'events',
+  'Configuration-driven micro-frontends': 'layout',
+  'Micro-frontends por configuración': 'layout',
+  'Accessibility: semantic HTML and ARIA': 'accessibility',
+  'Accesibilidad: HTML semántico y ARIA': 'accessibility',
+}
+
+const { name, size = 16, class: className } = Astro.props
+const glyph = glyphs[name] ?? 'code'
+---
+
+{typeof glyph === 'string' && <Icon name={glyph} size={size} class={className} />}
+{typeof glyph === 'object' && (
+  <svg
+    class:list={['logo', className]}
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d={glyph.path} />
+  </svg>
+)}
+
+<style>
+  .logo {
+    flex: none;
+    fill: currentColor;
+  }
+</style>
