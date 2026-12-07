@@ -77,7 +77,8 @@ export async function answer(lang: Lang, history: AskRequest['history'], questio
     ...history.map(exchange => exchange.question),
     question,
   ]
-  const blocks = sanitizeBlocks(response.parsed_output.blocks, lang, asked)
+  const contactShown = history.some(exchange => exchange.blocks.some(block => block.type === 'contact'))
+  const blocks = sanitizeBlocks(response.parsed_output.blocks, lang, { asked, contactShown })
   if (blocks.length === 0) {
     throw new AnswerFailed('Empty answer')
   }

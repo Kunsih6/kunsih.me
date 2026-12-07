@@ -11,9 +11,14 @@ function normalize(question: string): string {
 /**
  * Applies the rules the schema can't express: highlights that exist, at most one highlight,
  * one contact block after the content, and up to three short suggestions at the end that
- * weren't asked before (`asked`).
+ * weren't asked before (`asked`). The contact block shows once per conversation: it stays on
+ * screen, so an answer after one that showed it (`contactShown`) leaves it out.
  */
-export function sanitizeBlocks(blocks: ModelBlock[], lang: Lang, asked: string[] = []): AnswerBlock[] {
+export function sanitizeBlocks(
+  blocks: ModelBlock[],
+  lang: Lang,
+  { asked = [], contactShown = false }: { asked?: string[], contactShown?: boolean } = {},
+): AnswerBlock[] {
   const { experience, stack } = cv[lang]
   const roles = new Map(experience.roles.map(role => [role.id, role]))
   const askedBefore = new Set(asked.map(normalize))
@@ -81,7 +86,7 @@ export function sanitizeBlocks(blocks: ModelBlock[], lang: Lang, asked: string[]
     }
   }
 
-  if (contact) {
+  if (contact && !contactShown) {
     content.push({ type: 'contact' })
   }
   if (suggestions.length > 0) {
