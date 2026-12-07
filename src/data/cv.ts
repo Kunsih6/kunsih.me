@@ -66,7 +66,7 @@ export interface CV {
 
 const en: CV = {
   hero: {
-    updated: 'Updated 2026.11',
+    updated: 'Updated 2026.12',
     headline: 'Estuardo Aguirre. Software engineer, full stack developer.',
     intro: 'More than 9 years building web and mobile applications with Vue.js, Nuxt, React, Next.js and TypeScript.',
     primaryCta: 'Get in touch',
@@ -99,11 +99,11 @@ const en: CV = {
         highlights: [
           'Designed the architecture of a Next.js vehicle-insurance platform for three country domains, with shared views that load complete flows by configuration.',
           'Proposed per-domain release builds and put them into practice after discussing them with the team; built the offer and purchase steps of the funnel.',
-          'Cut page load times by more than 60%, from a couple of seconds to under 800 ms, with code splitting and lazy loading.',
+          'Cut initial load times by at least 60%, from 2–5 seconds to 300–800 ms, by keeping only critical requests in server-side rendering and loading the rest with React Query.',
           'Brought customer-experience cases from about 100 to about 4 per week by fixing their root cause, without a large refactor.',
           'Co-developed, with about 6 other engineers, CUI (a component library documented in Storybook, which I also maintained) and a form-validation library, used across most of the company\'s React projects.',
           'About 10 months on an internal support team: about 8 tickets per week across payment, CRM, messaging and finance microservices (Yuno, HubSpot, Twilio, NetSuite).',
-          'Built event-driven communication between at least three microservices with Apache Kafka and collaborated on the Yuno payment integration.',
+          'Built event-driven communication between at least three microservices with Apache Kafka, optimized more than 10 of its events, and collaborated on the Yuno payment integration.',
         ],
         stack: [
           'TypeScript',
@@ -161,9 +161,14 @@ const en: CV = {
         highlights: [
           'Rebuilt a public landing page with Nuxt, replacing an implementation that did not follow Nuxt conventions and making it easier to maintain.',
           'Modernized a 2008-era legacy application by refactoring core logic and implementing JSON-based HTTP handling.',
-          'Worked on .NET backend services and Razor views, and integrated a module with Salesforce.',
+          'Worked on ASP.NET Core backend services and Razor views, and integrated a module with Salesforce.',
         ],
-        stack: ['Nuxt', '.NET', 'Razor', 'Salesforce'],
+        stack: [
+          'Nuxt',
+          'ASP.NET Core',
+          'Razor',
+          'Salesforce',
+        ],
       },
       {
         id: 'pixela',
@@ -251,7 +256,7 @@ const en: CV = {
 
 const es: CV = {
   hero: {
-    updated: 'Actualizado 2026.11',
+    updated: 'Actualizado 2026.12',
     headline: 'Estuardo Aguirre. Ingeniero de software, desarrollador full stack.',
     intro: 'Más de 9 años construyendo aplicaciones web y móviles con Vue.js, Nuxt, React, Next.js y TypeScript.',
     primaryCta: 'Contactar',
@@ -284,11 +289,11 @@ const es: CV = {
         highlights: [
           'Diseñé la arquitectura de una plataforma de seguros vehiculares en Next.js para tres dominios de país, con vistas comunes que cargan flujos completos según configuración.',
           'Propuse los builds por dominio y los puse en práctica después de discutirlos con el equipo; construí los pasos de ofertas y compra del funnel.',
-          'Reduje los tiempos de carga más de un 60 %, de un par de segundos a menos de 800 ms, con code splitting y lazy loading.',
+          'Reduje los tiempos de carga inicial al menos un 60 %, de 2–5 segundos a 300–800 ms, al dejar solo las peticiones críticas en el renderizado del servidor y cargar el resto con React Query.',
           'Bajé los casos de atención al cliente de unos 100 a unos 4 por semana al corregir su causa raíz, sin un refactor grande.',
           'Co-desarrollé, junto a unos 6 ingenieros, CUI (librería de componentes documentada en Storybook, que también mantuve) y una librería de validación de formularios, usadas en la mayoría de los proyectos React de la empresa.',
           'Unos 10 meses en un equipo de soporte interno: unos 8 tickets por semana en microservicios de pagos, CRM, mensajería y finanzas (Yuno, HubSpot, Twilio, NetSuite).',
-          'Construí comunicación por eventos entre al menos tres microservicios con Apache Kafka y colaboré en la integración de pagos con Yuno.',
+          'Construí comunicación por eventos entre al menos tres microservicios con Apache Kafka, optimicé más de 10 de sus eventos y colaboré en la integración de pagos con Yuno.',
         ],
         stack: [
           'TypeScript',
@@ -346,9 +351,14 @@ const es: CV = {
         highlights: [
           'Reconstruí una landing pública con Nuxt, en reemplazo de una implementación que no seguía las convenciones de Nuxt, para hacerla más fácil de mantener.',
           'Modernicé una aplicación heredada de 2008: refactoricé su lógica central e implementé el manejo de HTTP con JSON.',
-          'Trabajé en servicios de backend en .NET y vistas Razor, e integré un módulo con Salesforce.',
+          'Trabajé en servicios de backend en ASP.NET Core y vistas Razor, e integré un módulo con Salesforce.',
         ],
-        stack: ['Nuxt', '.NET', 'Razor', 'Salesforce'],
+        stack: [
+          'Nuxt',
+          'ASP.NET Core',
+          'Razor',
+          'Salesforce',
+        ],
       },
       {
         id: 'pixela',
